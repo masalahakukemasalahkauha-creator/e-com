@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halal Mart – Pure. Trusted. Delivered.</title>
+  <link rel="preconnect href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  
+  <style>
+    :root {
+      --primary: #1e6b5c;      /* Deep Halal Green */
+      --secondary: #d4af37;    /* Islamic Gold */
+      --light: #f8f9fa;
+      --dark: #2d3436;
+      --gray: #636e72;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: white;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+    }
+
+    .logo {
+      font-family: 'Amiri', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--secondary); }
+
+    .search-bar {
+      flex: 1;
+      max-width: 400px;
+      margin: 0 2rem;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 45px 12px 40px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+    }
+
+    .icons {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .cart-count {
+      background: var(--secondary);
+      color: var(--primary);
+      font-size: 0.8rem;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      position: absolute;
+      top: -8px;
+      right: -8px;
+    }
+
+    /* Hero */
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(30,107,92,0.8), rgba(30,107,92,0.9)), url('https://images.unsplash.com/photo-1587563871168-56f6d2c14e3d?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      margin-top: 80px;
+    }
+
+    .hero h1 {
+      font-family: 'Amiri', serif;
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+
+    .hero p { font-size: 1.5rem; margin-bottom: 2rem; }
+
+    .btn {
+      background: var(--secondary);
+      color: var(--primary);
+      padding: 14px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: #e6c04a;
+      transform: translateY(-3px);
+    }
+
+    /* Categories */
+    .categories {
+      padding: 4rem 5%;
+      background: white;
+      text-align: center;
+    }
+
+    .categories h2 {
+      font-family: 'Amiri', serif;
+      font-size: 2.8rem;
+      margin-bottom: 3rem;
+      color: var(--primary);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .cat-card {
+      background: var(--light);
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .cat-card:hover { transform: translateY(-10px); }
+
+    .cat-card i { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+
+    /* Products */
+    .products-section {
+      padding: 4rem 5%;
+      background: #f1f8f6;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 3rem;
+      margin-bottom: 3rem;
+      color: var(--primary);
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border: 2px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.4s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    .product-img {
+      height: 220px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .product-info {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .product-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .price {
+      font-size: 1.4rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 1rem 0;
+    }
+
+    .add-to-cart-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .add-to-cart-btn:hover {
+      background: #155a4a;
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-content {
+      background: white;
+      width: 90%;
+      max-width: 700px;
+      border-radius: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cart-header {
+      padding: 1.5rem;
+      background: var(--primary);
+      color: white;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-items { padding: 1.5rem; }
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .cart-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+
+    .cart-total {
+      text-align: right;
+      padding: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--secondary);
+      color: var(--primary);
+      border: none;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: white;
+      padding: 4rem 5% 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-col h3 { font-family: 'Amiri', serif; margin-bottom: 1rem; color: var(--secondary); }
+
+    .footer-col a {
+      color: #ddd;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.8rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col a:hover { color: var(--secondary); }
+
+    .copyright {
+      text-align: center;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 3rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links { display: none; } /* You can add hamburger menu later */
+      .hero h1 { font-size: 3rem; }
+      .hero p { font-size: 1.2rem; }
+      nav { flex-wrap: wrap; }
+      .search-bar { margin: 1rem 0; order: 3; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">Halal Mart</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#terms">Terms</a></li>
+      </ul>
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search Halal products..." />
+      </div>
+      <div class="icons">
+        <div style="position:relative;">
+          <i class="fas fa-shopping-cart" onclick="toggleCart()"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </div>
+        <i class="fas fa-user" onclick="alert('Login feature coming soon!')"></i>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div>
+      <h1>Pure. Trusted. Delivered.</h1>
+      <p>100% Certified Halal Products from Around the World</p>
+      <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">
+        Shop Now
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categories">
+    <h2>Shop by Category</h2>
+    <div class="cat-grid container">
+      <div class="cat-card" data-category="meat"><i class="fas fa-drumstick-bite"></i><h3>Meat & Poultry</h3></div>
+      <div class="cat-card" data-category="dairy"><i class="fas fa-cheese"></i><h3>Dairy</h3></div>
+      <div class="cat-card" data-category="snacks"><i class="fas fa-cookie-bite"></i><h3>Snacks & Sweets</h3></div>
+      <div class="cat-card" data-category="spices"><i class="fas fa-pepper-hot"></i><h3>Spices & Seasonings</h3></div>
+      <div class="cat-card" data-category="frozen"><i class="fas fa-snowflake"></i><h3>Frozen Foods</h3></div>
+      <div class="cat-card" data-category="beverages"><i class="fas fa-coffee"></i><h3>Beverages</h3></div>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <h2 class="section-title">Our Best Sellers</h2>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="meat">Meat</button>
+        <button class="filter-btn" data-filter="dairy">Dairy</button>
+        <button class="filter-btn" data-filter="snacks">Snacks</button>
+        <button class="filter-btn" data-filter="spices">Spices</button>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products will be injected by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2><i class="fas fa-shopping-cart"></i> Your Cart (<span id="cartItemsCount">0</span>)</h2>
+        <i class="fas fa-times" onclick="toggleCart()"></i>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p style="text-align:center; padding:2rem; color:#888;">Your cart is empty</p>
+      </div>
+      <div class="cart-total">
+        Total: <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn">Proceed to Secure Checkout</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Halal Mart</h3>
+        <p>Your trusted source for certified Halal groceries worldwide.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms of Service</a>
+      </div>
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <p>support@halalmart.com</p>
+        <p>+1 (555) 123-4567</p>
+      </div>
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 Halal Mart – Pure. Trusted. Delivered. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Sample Products
+    const products = [
+      { id:1, name:"Premium Halal Beef Ribeye", price:29.99, category:"meat", img:"https://images.unsplash.com/photo-1607620414869-9d4f0b3d7695?w=400" },
+      { id:2, name:"Organic Grass-Fed Lamb Chops", price:34.99, category:"meat", img:"https://images.unsplash.com/photo-1588346924764-9c750a6f2a6c?w=400" },
+      { id:3, name:"Halal Cheddar Cheese Block", price:8.99, category:"dairy", img:"https://images.unsplash.com/photo-1589885577779-3e9e8c5e9e67?w=400" },
+      { id:4, name:"Turkish Delight Box", price:12.99, category:"snacks", img:"https://images.unsplash.com/photo-1621939514646-7b0e9e9e6e13?w=400" },
+      { id:5, name:"Pure Saffron Threads", price:49.99, category:"spices", img:"https://images.unsplash.com/photo-1617120784610-5e24e2e4d9a4?w=400" },
+      { id:6, name:"Date & Nut Energy Bars (12pc)", price:14.99, category:"snacks", img:"https://images.unsplash.com/photo-1621939514646-7b0e9e9e6e13?w=400" },
+      { id:7, name:"Zamzam Water 5L", price:19.99, category:"beverages", img:"https://images.unsplash.com/photo-1548834983919-6c69dd7152dc?w=400" },
+      { id:8, name:"Halal Chicken Nuggets 1kg", price:11.99, category:"frozen", img:"https://images.unsplash.com/photo-1562967915-92b8b5c9be2d?w=400" },
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('halalCart')) || [];
+
+    // Render Products
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+      filtered.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${product.img}" alt="${product.name}" class="product-img">
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <p class="price">$${product.price.toFixed(2)}</p>
+            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+              <i class="fas fa-cart-plus"></i> Add to Cart
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Add to Cart
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+
+      localStorage.setItem('halalCart', JSON.stringify(cart));
+      updateCartUI();
+      // Simple animation
+      alert(`${product.name} added to cart!`);
+    }
+
+    // Update Cart UI
+    function updateCartUI() {
+      document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartItemsCount').textContent = cart.length;
+
+      const itemsContainer = document.getElementById('cartItems');
+      itemsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p style="text-align:center; padding:2rem; color:#888;">Your cart is empty</p>';
+        document.getElementById('cartTotal').textContent = '$0.00';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div style="flex:1;">
+            <h4>${item.name}</h4>
+            <p>$${item.price.toFixed(2)} × ${item.qty}</p>
+          </div>
+          <button onclick="removeFromCart(${item.id})" style="background:#e74c3c; color:white; border:none; padding:8px 12px; border-radius:8px;">Remove</button>
+        `;
+        itemsContainer.appendChild(div);
+      });
+
+      document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      localStorage.setItem('halalCart', JSON.stringify(cart));
+      updateCartUI();
+    }
+
+    function toggleCart() {
+      const modal = document.getElementById('cartModal');
+      modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+      if (modal.style.display === 'flex') updateCartUI();
+    }
+
+    // Search Functionality
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const term = e.target.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(term));
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${p.img}" class="product-img">
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="price">$${p.price.toFixed(2)}</p>
+            <button class="add-to-cart-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    });
+
+    // Category Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.filter);
+      });
+    });
+
+    // Category Cards Click
+    document.querySelectorAll('.cat-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const category = card.dataset.category;
+        document.querySelector(`[data-filter="${category}"]`)?.click();
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Init
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
